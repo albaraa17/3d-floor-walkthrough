@@ -3,6 +3,7 @@ import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
+import { buildFurniture } from './furniture.js';
 
 // ---------- Scene & Renderer ----------
 const canvas = document.getElementById('scene');
@@ -185,6 +186,7 @@ const walkableMeshes = [];
 const minimapPolys = { walls: [], floors: [] };
 let modelBounds = new THREE.Box3();
 let waterMesh = null;
+let furnitureGroup = null;
 
 function classifyNodeName(name) {
   const n = (name || '').toLowerCase();
@@ -258,6 +260,10 @@ gltfLoader.load(
 
     scene.add(root);
     modelBounds.setFromObject(root);
+
+    // Add real-scale quiet-luxury 3D furniture across all 3 levels & courtyard
+    furnitureGroup = buildFurniture(walkableMeshes);
+    scene.add(furnitureGroup);
 
     // Finish loading UI
     progressEl.style.width = '100%';
@@ -361,6 +367,10 @@ window.addEventListener('keydown', (e) => {
     Digit2: [[10.5, 1.85, 2.5], [1.5, 2.0, -5.0]],
     Digit3: [[5.8, 2.6, -7.2], [-1.2, 0.2, -12.5]],
     Digit4: [[27, 18, 22], [1.0, 3.0, -4.0]],
+    Digit5: [[13.2, 2.0, 3.8], [-1.5, 2.2, -6.0]],
+    Digit6: [[-2.5, 2.2, -18.5], [2.5, 3.8, -5.5]],
+    Digit7: [[10.8, 5.75, 3.0], [-1.0, 5.4, -7.0]],
+    Digit8: [[-11.0, 8.75, 9.5], [-5.0, 7.2, -8.5]],
   };
   if (presets[e.code]) {
     const [pos, target] = presets[e.code];
@@ -708,6 +718,12 @@ document.querySelectorAll('#mode-switch button').forEach((b) => {
 
 document.querySelectorAll('#level-switch button').forEach((b) => {
   b.addEventListener('click', () => setLevel(Number(b.dataset.level)));
+});
+
+document.getElementById('btn-furniture').addEventListener('click', (e) => {
+  if (!furnitureGroup) return;
+  furnitureGroup.visible = !furnitureGroup.visible;
+  e.currentTarget.textContent = furnitureGroup.visible ? '🪑 Furnished' : '🪑 Unfurnished';
 });
 
 document.getElementById('btn-light').addEventListener('click', () => {
