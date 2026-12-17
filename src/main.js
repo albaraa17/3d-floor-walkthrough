@@ -243,20 +243,29 @@ gltfLoader.load(
       obj.receiveShadow = true;
     });
 
-    // Add subtle shimmering water plane in the recessed pool/courtyard basin (-4.52..2.44, -15.58..-9.48)
-    const waterGeo = new THREE.PlaneGeometry(6.9, 6.0);
+    // Shimmering octagonal turquoise pool water tucked cleanly inside the stepped basin
+    // (sits at y = 0.08, above the y = 0.0 base slab and below the y = 0.20 / 0.45 coping steps)
+    const waterGeo = new THREE.CylinderGeometry(3.15, 3.15, 0.06, 8);
     const waterMat = new THREE.MeshPhysicalMaterial({
-      color: '#2da6b8',
+      color: '#1da2b8',
+      emissive: '#0c4f5e',
+      emissiveIntensity: 0.35,
       roughness: 0.08,
-      metalness: 0.05,
+      metalness: 0.08,
       transparent: true,
-      opacity: 0.72,
-      reflectivity: 0.9,
+      opacity: 0.86,
+      reflectivity: 0.95,
     });
     waterMesh = new THREE.Mesh(waterGeo, waterMat);
-    waterMesh.rotation.x = -Math.PI / 2;
-    waterMesh.position.set(-1.04, -0.22, -12.53);
+    waterMesh.rotation.y = Math.PI / 8;
+    waterMesh.scale.set(1.06, 1.0, 0.92);
+    waterMesh.position.set(-1.04, 0.08, -12.53);
+    waterMesh.receiveShadow = true;
     scene.add(waterMesh);
+
+    const poolGlow = new THREE.PointLight('#4de2f2', 1.8, 9, 1.6);
+    poolGlow.position.set(-1.04, 0.35, -12.53);
+    scene.add(poolGlow);
 
     scene.add(root);
     modelBounds.setFromObject(root);
@@ -780,6 +789,10 @@ function animate() {
   } else {
     updateWalkMovement(dt);
     updateTour(dt);
+  }
+
+  if (waterMesh) {
+    waterMesh.position.y = 0.08 + Math.sin(clock.elapsedTime * 1.5) * 0.012;
   }
 
   zoneLabelEl.textContent = getZoneName(camera.position);

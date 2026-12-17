@@ -335,10 +335,10 @@ export function buildFurniture(walkableMeshes) {
   place(createOlivePlanter(0.95), -13.2, 5.2, 0.0, 0);
 
   // ===== 5. EXTERIOR POOLSIDE COURTYARD & ARRIVAL PLAZA =====
-  place(createPoolLounger(), 4.2, -13.8, 0.45, -Math.PI * 0.55);
-  place(createPoolLounger(), 4.2, -12.0, 0.45, -Math.PI * 0.55);
-  place(createSideTable(), 4.2, -12.9, 0.45, 0);
-  place(createPoolLounger(), -5.4, -13.2, 0.45, Math.PI * 0.5);
+  place(createPoolLounger(), 4.5, -14.1, 0.45, -Math.PI * 0.55);
+  place(createPoolLounger(), 4.5, -12.2, 0.45, -Math.PI * 0.55);
+  place(createSideTable(), 4.5, -13.15, 0.45, 0);
+  place(createPoolLounger(), -5.6, -13.2, 0.45, Math.PI * 0.5);
   place(createOlivePlanter(1.15), 3.2, -16.6, 0.45, 0);
   place(createOlivePlanter(1.2), -5.6, -16.2, 0.45, 0);
   // Arrival plaza landscaping & warm bollards
