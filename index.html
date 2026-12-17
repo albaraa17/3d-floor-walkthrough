@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Interactive 3D Architectural Walkthrough</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script type="module" crossorigin src="./assets/index-CtHA0lZf.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-YWs7D5IW.css">
+</head>
+<body>
+  <div id="app">
+    <canvas id="scene"></canvas>
+
+    <!-- Loading Overlay -->
+    <div id="loader">
+      <div class="loader-card">
+        <div class="loader-spinner"></div>
+        <h2>Loading 3D Architectural Tour</h2>
+        <p id="loader-status">Preparing 3D floor plan...</p>
+        <div class="progress-track"><div id="progress-bar"></div></div>
+      </div>
+    </div>
+
+    <!-- Top Header HUD -->
+    <header id="hud-top" class="hud">
+      <div class="brand-badge">
+        <span class="dot"></span>
+        <div>
+          <div class="title">3D Architectural Walkthrough</div>
+          <div id="zone-label" class="subtitle">Exterior Approach · Ground Level</div>
+        </div>
+      </div>
+
+      <div class="controls-bar">
+        <button id="btn-tour" class="btn primary">▶ Start Guided Tour</button>
+        <div class="segmented" id="mode-switch">
+          <button data-mode="walk" class="active">Walk</button>
+          <button data-mode="orbit">3D Orbit</button>
+        </div>
+        <div class="segmented" id="level-switch">
+          <button data-level="0" class="active">Ground</button>
+          <button data-level="1">Level 2</button>
+          <button data-level="2">Level 3</button>
+        </div>
+        <button id="btn-furniture" class="btn" title="Toggle interior & terrace furniture">🪑 Furnished</button>
+        <button id="btn-light" class="btn" title="Switch lighting">☀ Golden Hour</button>
+        <button id="btn-capture" class="btn" title="Save clean 16:9 still for Higgsfield AI">📷 Capture Still</button>
+      </div>
+    </header>
+
+    <!-- Guided Tour Listing Caption -->
+    <div id="tour-caption" class="hud hidden">
+      <div class="caption-step" id="caption-step">STOP 1 OF 7</div>
+      <div class="caption-title" id="caption-title">Grand Architectural Arrival</div>
+      <div class="caption-text" id="caption-text">Floor-to-ceiling glass curtain walls and clean geometric lines welcome guests into a sunlit modern residence.</div>
+      <div class="caption-progress"><div id="caption-bar"></div></div>
+    </div>
+
+    <!-- Bottom Left Controls Hint -->
+    <div id="controls-hint" class="hud">
+      <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> Move</span>
+      <span><kbd>Drag</kbd> Look Around</span>
+      <span><kbd>Shift</kbd> Fast</span>
+      <span><kbd>Space</kbd> Pause Tour</span>
+    </div>
+
+    <!-- Bottom Right 2D Minimap -->
+    <div id="minimap-wrap" class="hud">
+      <div class="minimap-header">
+        <span>FLOOR PLAN</span>
+        <span id="minimap-level">GROUND</span>
+      </div>
+      <canvas id="minimap" width="210" height="210"></canvas>
+      <div class="minimap-legend"><span class="you-dot"></span> You are here</div>
+    </div>
+  </div>
+
+</body>
+</html>
